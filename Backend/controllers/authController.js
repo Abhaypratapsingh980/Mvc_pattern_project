@@ -4,11 +4,11 @@ const bcrypt = require("bcrypt");
 exports.register = async (req, res) => {
     try {
         const { name, email, password } = req.body;
-        //cheak all fields
+        //check all fields
         if (!name || !email || !password) {
             return res.status(400).json({ message: "All fields are required" });
         }
-        //cheak user already exits
+        //check user already exits
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
@@ -17,6 +17,8 @@ exports.register = async (req, res) => {
 
         //hash password
         const hashedPassword = await bcrypt.hash(password, 12);
+
+
         //save user to database
         const newUser = new User({
             name,
