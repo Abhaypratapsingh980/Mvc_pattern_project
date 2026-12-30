@@ -11,6 +11,8 @@ dotenv.config();
 
 const app = express();
 
+
+// frontend localhost url
 app.use(cors({
     origin: "http://localhost:5173",
 }));
