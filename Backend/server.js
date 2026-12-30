@@ -3,6 +3,7 @@ const cors = require("cors");
 // const userRoutes = require("./module/User");
 const dotenv = require("dotenv");
 
+
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 
@@ -21,6 +22,9 @@ connectDB();
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/user", require("./routes/userRoutes"));
+ 
+
 
 
 const PORT = process.env.PORT || 5000;
